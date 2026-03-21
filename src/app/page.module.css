@@ -1,142 +1,217 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
+.container {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+  padding: 20px;
 }
 
-.main {
+/* Header & Branding - Now Horizontal */
+.header {
   display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
+  flex-direction: row; /* Changed from column */
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+  justify-content: center;
+  gap: 15px; /* Space between logo and text */
+  margin-bottom: 2.5rem;
+}
+
+.logo {
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+}
+
+.title {
+  color: #1a1b1e;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+/* Card Structures */
+.uploadCard, .passwordDisplay {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f3f5;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* Choice Buttons */
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.choiceBtn {
+  background: #ffffff;
+  border: 2px solid #0070f3;
+  color: #0070f3;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.choiceBtn:hover:not(:disabled) {
+  background: #0070f3;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2);
+}
+
+.choiceBtn:disabled {
+  border-color: #e9ecef;
+  color: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* TTL Select */
+.ttlGroup {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.ttlGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.ttlGroup select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+  background-color: #fdfdfd;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Password & Success State */
+.successIcon {
+  font-size: 2.5rem;
+  background: #ebfbee;
+  color: #2f9e44;
+  width: 70px;
+  height: 70px;
+  line-height: 70px;
+  border-radius: 50%;
+  margin: 0 auto 1rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successTitle {
+  margin: 0 0 8px 0;
+  color: #212529;
+  font-weight: 700;
+}
+
+.warning {
+  color: #d9480f;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  background: #fff9db;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.passwordWrapper {
+  display: flex;
   gap: 8px;
+  margin: 20px 0;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.passwordBox {
+  flex: 1;
+  background: #f8f9fa;
+  padding: 14px;
+  font-family: monospace;
+  font-size: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+  color: #1a1b1e;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.copyBtn {
+  background: #212529;
+  color: #ffffff;
+  border: none;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.secondaryButton {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  padding: 14px 20px;
+  border-radius: 12px;
+  width: 100%;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+.secondaryButton:hover {
+  background: #e9ecef;
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+.errorText {
+  color: #e03131;
+  background: #fff5f5;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-top: 15px;
+  border: 1px solid #ffc9c9;
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+.loader {
+  margin-top: 20px;
+  color: #0070f3;
+  font-size: 0.95rem;
+  font-weight: 600;
+  animation: pulse 1.5s infinite;
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.hiddenInput { display: none; }
+
+.navLink {
+  margin-top: 25px;
+  color: #868e96;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
 }
