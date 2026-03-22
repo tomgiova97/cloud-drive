@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
+  output: "standalone",
+  basePath: "/spray-share",
+  trailingSlash: true,
+  instrumentationHook: true,
 };
 
 export default nextConfig;

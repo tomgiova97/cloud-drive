@@ -1,0 +1,10 @@
+services:
+  spray-share:
+    build: .
+    container_name: spray-share
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./metadata.json:/app/metadata.json
+    restart: unless-stopped
